@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đơn hàng của tôi - BookStore MVP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>Đơn hàng của tôi</h1>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <div th:if="${#lists.isEmpty(orders.toList())}" class="card">
+        <p>Bạn chưa có đơn hàng nào.</p>
+        <a th:href="@{/books}" class="btn" style="margin-top:10px;">Khám phá sách ngay</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(orders.toList())}" class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Thời gian tạo</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết sách</th>
+                <th>Tổng tiền</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}">ID</td>
+                <td th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}">Date</td>
+                <td><span class="badge badge-green" th:text="${order.orderStatus}">COMPLETED</span></td>
+                <td>
+                    <div th:each="line : ${order.orderLines}"
+                         th:text="${line.productName} + ' × ' + ${line.quantity}">Item</div>
+                </td>
+                <td><strong th:text="${#numbers.formatDecimal(order.total.number, 1, 'COMMA', 2, 'POINT')} + ' €'">0.00 €</strong></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh mục sách - BookStore MVP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>Danh mục sách</h1>
+
+    <div class="filter-bar">
+        <a th:href="@{/books}" class="filter-pill" th:classappend="${selectedCategory == null} ? 'active'">Tất cả</a>
+        <a th:each="cat : ${categories}"
+           th:href="@{/books(category=${cat})}"
+           th:text="${cat.displayName}"
+           class="filter-pill"
+           th:classappend="${selectedCategory == cat} ? 'active'">Thể loại</a>
+
+        <form th:action="@{/books}" method="get" class="search-form">
+            <input type="text" name="q" th:value="${query}" placeholder="Tìm tên sách hoặc tác giả...">
+            <button type="submit" class="btn">Tìm kiếm</button>
+        </form>
+    </div>
+
+    <div class="grid">
+        <div class="book-card" th:each="book : ${books}">
+            <div>
+                <span class="badge" th:text="${book.bookCategory.displayName}">Thể loại</span>
+                <h3 th:text="${book.name}">Tên sách</h3>
+                <div class="meta">Tác giả: <strong th:text="${book.author}">Tác giả</strong></div>
+                <div class="meta">NXB: <span th:text="${book.publisher}">NXB</span> | ISBN: <span th:text="${book.isbn}">ISBN</span></div>
+                <p style="font-size:13px;color:#475569;" th:text="${book.summary}">Mô tả</p>
+            </div>
+            <div>
+                <div class="price" th:text="${#numbers.formatDecimal(book.price.number, 1, 'COMMA', 2, 'POINT')} + ' €'">0.00 €</div>
+                <a th:href="@{/books/{id}(id=${book.id})}" class="btn">Xem chi tiết &amp; Mua</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

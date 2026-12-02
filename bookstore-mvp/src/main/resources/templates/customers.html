@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách khách hàng - BookStore MVP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>Danh sách khách hàng (Customer &amp; Salespoint UserAccount)</h1>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Tên đăng nhập</th>
+                <th>Địa chỉ</th>
+                <th>Số điện thoại</th>
+                <th>Trạng thái tài khoản</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${customers}">
+                <td><strong th:text="${c.userAccount.username}">user</strong></td>
+                <td th:text="${c.address}">Address</td>
+                <td th:text="${c.phone}">Phone</td>
+                <td>
+                    <span class="badge badge-green" th:if="${c.userAccount.enabled}">Đang hoạt động</span>
+                    <span class="badge badge-red" th:unless="${c.userAccount.enabled}">Bị khóa</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

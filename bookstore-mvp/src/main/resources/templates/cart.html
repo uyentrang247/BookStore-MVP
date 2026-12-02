@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng - BookStore MVP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <h1>Giỏ hàng của bạn</h1>
+
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <div th:if="${cart.isEmpty()}" class="card">
+        <p>Giỏ hàng hiện đang trống.</p>
+        <a th:href="@{/books}" class="btn" style="margin-top:12px;">Tiếp tục chọn sách</a>
+    </div>
+
+    <div th:unless="${cart.isEmpty()}" class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>Tên sách</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th>Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${cart}">
+                <td th:text="${item.productName}">Sách</td>
+                <td th:text="${item.quantity}">1</td>
+                <td th:text="${#numbers.formatDecimal(item.price.number, 1, 'COMMA', 2, 'POINT')} + ' €'">0.00 €</td>
+                <td>
+                    <form th:action="@{/cart/remove}" method="post">
+                        <input type="hidden" name="itemId" th:value="${item.id}">
+                        <button type="submit" class="btn btn-danger" style="padding:5px 10px;font-size:12px;">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+            <div class="price" style="font-size:20px;">
+                Tổng cộng: <span th:text="${#numbers.formatDecimal(cart.price.number, 1, 'COMMA', 2, 'POINT')} + ' €'">0.00 €</span>
+            </div>
+            <div style="display:flex;gap:10px;">
+                <a th:href="@{/books}" class="btn btn-secondary">Mua thêm sách</a>
+                <form th:action="@{/checkout}" method="post">
+                    <button type="submit" class="btn btn-success">Thanh toán (Tiền mặt)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

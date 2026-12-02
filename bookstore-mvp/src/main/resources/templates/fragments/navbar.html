@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar">
+    <div class="nav-left">
+        <a th:href="@{/books}" class="brand">BookStore MVP (Salespoint)</a>
+        <a th:href="@{/books}">Danh mục sách</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/cart}">Giỏ hàng</a>
+        <a sec:authorize="isAuthenticated()" th:href="@{/orders/my}">Đơn hàng của tôi</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/stock}">Kho hàng</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/orders}">Quản lý đơn</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/accountancy}">Doanh thu</a>
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/customers}">Khách hàng</a>
+    </div>
+    <div class="nav-right">
+        <span sec:authorize="isAuthenticated()" class="nav-user">
+            Xin chào, <strong sec:authentication="name">user</strong>
+        </span>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-secondary" style="padding:5px 12px;font-size:13px;">Đăng xuất</button>
+        </form>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Đăng nhập</a>
+        <a sec:authorize="!isAuthenticated()" th:href="@{/register}" class="btn" style="padding:5px 12px;font-size:13px;">Đăng ký</a>
+    </div>
+</nav>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - BookStore MVP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <div class="card auth-box">
+        <h1>Đăng nhập</h1>
+
+        <div th:if="${param.error}" class="alert alert-error">Sai tên đăng nhập hoặc mật khẩu!</div>
+        <div th:if="${param.registered}" class="alert alert-success">Đăng ký thành công! Mời bạn đăng nhập.</div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input type="text" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn" style="width:100%;">Đăng nhập</button>
+        </form>
+
+        <div class="alert alert-warn" style="margin-top:16px;font-size:13px;">
+            <strong>Tài khoản mẫu (tạo sẵn bởi DataInitializer):</strong><br>
+            - Quản trị viên (ADMIN): <code>admin</code> / <code>123</code><br>
+            - Khách hàng (CUSTOMER): <code>tuan</code> / <code>123</code> hoặc <code>trang</code> / <code>123</code>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.name} + ' - BookStore MVP'">Chi tiết sách</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container">
+    <a th:href="@{/books}" style="display:inline-block;margin-bottom:14px;color:#2563eb;">&larr; Quay lại danh mục</a>
+
+    <div class="card">
+        <span class="badge" th:text="${book.bookCategory.displayName}">Thể loại</span>
+        <span th:if="${orderable}" class="badge badge-green" th:text="'Còn hàng: ' + ${quantity} + ' cuốn'">Còn hàng</span>
+        <span th:unless="${orderable}" class="badge badge-red">Hết hàng</span>
+
+        <h1 th:text="${book.name}">Tên sách</h1>
+        <p class="meta"><strong>Tác giả:</strong> <span th:text="${book.author}"></span></p>
+        <p class="meta"><strong>Nhà xuất bản:</strong> <span th:text="${book.publisher}"></span> | <strong>ISBN:</strong> <span th:text="${book.isbn}"></span></p>
+        <p style="margin:12px 0;" th:text="${book.summary}"></p>
+        <div class="price" style="font-size:22px;" th:text="${#numbers.formatDecimal(book.price.number, 1, 'COMMA', 2, 'POINT')} + ' €'">0.00 €</div>
+
+        <div sec:authorize="isAuthenticated()" th:if="${orderable}" style="margin-top:16px;">
+            <form th:action="@{/cart}" method="post" style="display:flex;gap:10px;align-items:center;">
+                <input type="hidden" name="pid" th:value="${book.id}">
+                <label for="number"><strong>Số lượng:</strong></label>
+                <input type="number" id="number" name="number" value="1" min="1" max="10" style="width:80px;">
+                <button type="submit" class="btn btn-success">Thêm vào giỏ hàng</button>
+            </form>
+        </div>
+        <div sec:authorize="!isAuthenticated()" style="margin-top:16px;">
+            <a th:href="@{/login}" class="btn">Đăng nhập để mua sách</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Đánh giá &amp; Bình luận</h2>
+        <div th:if="${#lists.isEmpty(book.comments)}" class="meta">Chưa có đánh giá nào cho cuốn sách này.</div>
+        <div class="comment-item" th:each="c : ${book.comments}">
+            <div>
+                <strong th:text="${c.authorName}">User</strong>
+                <span class="badge" th:text="${c.rating} + '/5 ★'">5/5</span>
+                <span class="meta" th:text="${#temporals.format(c.createdAt, 'dd/MM/yyyy HH:mm')}">Time</span>
+            </div>
+            <p th:text="${c.text}">Nội dung</p>
+        </div>
+
+        <form th:action="@{/books/{id}/comments(id=${book.id})}" method="post" style="margin-top:18px;">
+            <div class="form-group">
+                <label for="rating">Điểm đánh giá (1 - 5):</label>
+                <input type="number" id="rating" name="rating" min="1" max="5" value="5" style="width:100px;">
+            </div>
+            <div class="form-group">
+                <label for="text">Nhận xét của bạn:</label>
+                <textarea id="text" name="text" rows="3" required placeholder="Chia sẻ cảm nhận về cuốn sách..."></textarea>
+            </div>
+            <button type="submit" class="btn">Gửi đánh giá</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
